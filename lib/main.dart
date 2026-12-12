@@ -127,7 +127,7 @@ class _Vip3DMapScreenState extends State<Vip3DMapScreen> {
       });
 
       if (_autoFollow) {
-        _mapController.move(_currentGps, _mapController.zoom);
+        _mapController.move(_currentGps, _mapController.camera.zoom);
       }
     });
   }

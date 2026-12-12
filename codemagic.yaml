@@ -5,7 +5,6 @@ workflows:
     environment:
       flutter: stable
       xcode: latest
-      java: 17
     scripts:
       - name: Get Flutter packages
         script: flutter pub get

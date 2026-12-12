@@ -1,17 +1,24 @@
 workflows:
-  vip-security-build:
-    name: VIP Security 3D Android & iOS
+  android-ios-build:
+    name: VIP Security 3D (Android & iOS)
     max_build_duration: 60
+    instance_type: mac_mini_m2
     environment:
       flutter: stable
       xcode: latest
+      cocoapods: default
     scripts:
       - name: Get Flutter packages
         script: flutter pub get
       - name: Build Android APK
-        script: flutter build apk --debug
+        script: flutter build apk --release --target-platform android-arm,android-arm64
       - name: Build iOS App
-        script: flutter build ios --debug --no-codesign
+        script: |
+          flutter build ios --release --no-codesign
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          cp -r Runner.app Payload/
+          zip -r VIP_Security_3D_iOS.ipa Payload
     artifacts:
-      - build/app/outputs/flutter-apk/*.apk
-      - build/ios/iphoneos/*.app
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/ios/iphoneos/VIP_Security_3D_iOS.ipa
